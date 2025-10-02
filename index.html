@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe AI</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: #eee;
+  }
+  .hidden { display: none; }
+  .center { text-align: center; }
+  h1 { color: #00f6ff; text-shadow: 0 0 10px #00f6ff; }
+  button, select {
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #00f6ff;
+    color: #111;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+  button:hover, select:hover { background: #00c4d9; }
+
+/* Loading screen */
+#progressContainer {
+width: 80%;
+max-width: 400px;
+background: #222;
+border-radius: 20px;
+margin: 20px auto;
+overflow: hidden;
+box-shadow: 0 0 15px #00f6ff;
+}
+#progressBar {
+height: 20px;
+width: 0;
+background: linear-gradient(90deg, #00f6ff, #00ff94);
+transition: width 0.2s;
+}
+
+/* Game board */
+#game {
+display: grid;
+grid-template-columns: repeat(3, minmax(80px, 100px));
+grid-template-rows: repeat(3, minmax(80px, 100px));
+gap: 10px;
+justify-content: center;
+margin: 20px auto;
+}
+.cell {
+background: #111;
+border-radius: 12px;
+box-shadow: 0 0 10px rgba(0,255,255,0.5);
+font-size: 2.5em;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: all 0.3s ease;
+user-select: none;
+}
+.cell:hover { box-shadow: 0 0 20px #00f6ff; transform: scale(1.05); }
+.cell.taken { cursor: not-allowed; opacity: 0.9; }
+.cell.win { background: #00ff94; box-shadow: 0 0 25px #00ff94; }
+#status { font-size: 1.2em; margin: 10px 0; font-weight: bold; }
+#scoreboard { margin: 15px 0; font-size: 1.1em; text-align: center; } </style>
+
+</head>
+<body>
+
+<!-- Page 1: Loading -->
+
+<div id="loading" class="center">
+  <h1>Loading...</h1>
+  <div id="progressContainer">
+    <div id="progressBar"></div>
+  </div>
+</div>
+
+<!-- Page 2: Start Screen -->
+
+<div id="startScreen" class="hidden center">
+  <h1>Tic Tac Toe AI</h1>
+  <button onclick="showGame()">Start</button>
+</div>
+
+<!-- Page 3: Game -->
+
+<div id="gameScreen" class="hidden center">
+  <h1>Tic Tac Toe AI</h1>
+  <select id="modeSelect" onchange="setMode()">
+    <option value="2p">Two Players</option>
+    <option value="hard">Single Player - Hard AI</option>
+  </select>
+  <div id="status">Player X's turn</div>
+  <div id="game"></div>
+  <div id="scoreboard">
+    <p>Player X Wins: <span id="scoreX">0</span></p>
+    <p>Player O Wins: <span id="scoreO">0</span></p>
+    <p>Draws: <span id="scoreDraw">0</span></p>
+  </div>
+</div>
+
+<!-- Audio -->
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<audio id="clickSound">
+  <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+<audio id="winSound">
+  <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+<audio id="drawSound">
+  <source src="https://www.soundjay.com/button/beep-07.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// JavaScript logic goes here (kept short for this file)
+</script>
+
+</body>
+</html>
